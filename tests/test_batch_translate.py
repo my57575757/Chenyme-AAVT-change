@@ -128,6 +128,19 @@ class FindVideosTests(unittest.TestCase):
             self.assertEqual(names, ["a.mp4", "b.mkv"])
             self.assertFalse(any("云盘缓存文件" in f for f in found))
 
+    def test_excludes_recycle_dir_at_any_depth(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "ATID-1").mkdir()
+            (root / "ATID-1" / "a.mp4").write_text("", encoding="utf-8")
+            recycle = root / "ATID-1" / "#recycle" / "deleted"
+            recycle.mkdir(parents=True)
+            (recycle / "deleted.mp4").write_text("", encoding="utf-8")
+
+            found = public.findVideos(str(root))
+            names = sorted(Path(f).name for f in found)
+            self.assertEqual(names, ["a.mp4"])
+
 
 class RefusalTests(unittest.TestCase):
     def test_detects_refusal(self):

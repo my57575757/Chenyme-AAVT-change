@@ -69,7 +69,7 @@ def get_global_info():
     return global_key, global_url, all_in_one
 
 
-EXCLUDED_VIDEO_DIRS = {"云盘缓存文件"}
+EXCLUDED_VIDEO_DIRS = {"云盘缓存文件", "#recycle"}
 
 
 def findVideos(directory: str) -> List:
